@@ -1,12 +1,172 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pagina mea</title>
+    <meta name="description" content="Sheraton Bucharest Hotel — hotel de 5 stele pe Calea Dorobanților, în centrul Bucureștiului.">
+    <title>Acasă | Sheraton Bucharest Hotel</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/date.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body>
+    <header class="antet">
+        <a href="index.html" class="logo" aria-label="Sheraton Bucharest Hotel — pagina principală">
+            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="18.5" fill="none" stroke="#b8934a" stroke-width="2"/>
+                <path d="M20 8 L23 17 L32 17 L25 22.5 L27.5 31 L20 26 L12.5 31 L15 22.5 L8 17 L17 17 Z" fill="#b8934a"/>
+            </svg>
+            <span class="logo-text"><strong>Sheraton</strong><small>București</small></span>
+        </a>
+        <button type="button" class="meniu-buton" aria-expanded="false" aria-controls="navigare">☰ Meniu</button>
+        <nav id="navigare" aria-label="Navigare principală">
+            <ul class="meniu">
+            <li><a href="index.html" aria-current="page">Acasă</a></li>
+            <li><a href="camere.html">Camere</a></li>
+            <li><a href="facilitati.html">Facilități</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <section class="hero" id="despre">
+        <div class="hero-text">
+            <span class="stele" aria-label="5 stele">★★★★★</span>
+            <span class="supratitlu">Calea Dorobanților · București</span>
+            <h1>Sheraton Bucharest Hotel</h1>
+            <p>Eleganță, confort și ospitalitate în inima capitalei — la câțiva pași de Piața Romană.</p>
+            <div class="butoane">
+                <a href="contact.html" class="buton buton-auriu">Rezervă o cameră</a>
+                <a href="camere.html" class="buton buton-contur">Vezi camerele</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <p class="stare" id="stare" aria-live="polite"></p>
+
+        <section class="doua-coloane dezvaluie" id="bun-venit">
+            <div>
+                <span class="supratitlu">Bun venit</span>
+                <h2>Un hotel de 5 stele în centrul Bucureștiului</h2>
+                <p>
+                    Situat pe Calea Dorobanților, una dintre cele mai elegante artere ale capitalei,
+                    Sheraton Bucharest Hotel îmbină confortul internațional cu farmecul orașului.
+                    Turiștii și oamenii de afaceri ajung pe jos în Piața Romană, iar Ateneul Român,
+                    Calea Victoriei și Centrul Vechi sunt la doar câteva minute.
+                </p>
+                <p>
+                    Hotelul oferă camere și apartamente moderne, un restaurant cu bucătărie
+                    românească și internațională, piscină interioară, centru spa și săli de
+                    conferință pentru evenimente de orice dimensiune.
+                </p>
+                <a href="facilitati.html" class="buton">Descoperă facilitățile</a>
+            </div>
+            <img class="imagine-rotunjita" src="img/lounge-bar.jpg" alt="Zona de lounge și bar din holul hotelului" width="700" height="525" loading="lazy">
+        </section>
+
+        <section class="dezvaluie" aria-label="Hotelul în cifre">
+            <div class="cifre">
+                <p><strong>5★</strong> clasificare</p>
+                <p><strong>24/7</strong> recepție și room service</p>
+                <p><strong>6</strong> tipuri de camere</p>
+                <p><strong>5 min</strong> până la Piața Romană</p>
+            </div>
+        </section>
+
+        <section class="dezvaluie" id="de-ce-noi">
+            <div class="centrat">
+                <span class="supratitlu">De ce să ne alegi</span>
+                <h2>Tot ce ai nevoie într-un singur loc</h2>
+            </div>
+            <div class="grila grila-4">
+                <article class="atu"><span class="pictograma" aria-hidden="true">📍</span><h3>Locație centrală</h3><p>Pe Calea Dorobanților, aproape de metrou, magazine și obiective turistice.</p></article>
+                <article class="atu"><span class="pictograma" aria-hidden="true">🍽️</span><h3>Restaurant și bar</h3><p>Mic dejun bogat, preparate românești și internaționale, cocktailuri în Lobby Bar.</p></article>
+                <article class="atu"><span class="pictograma" aria-hidden="true">🏊</span><h3>Piscină și spa</h3><p>Piscină interioară, saună, masaj și sală de fitness deschisă non-stop.</p></article>
+                <article class="atu"><span class="pictograma" aria-hidden="true">💼</span><h3>Evenimente</h3><p>Săli de conferință moderne pentru întâlniri de afaceri, nunți și aniversări.</p></article>
+            </div>
+        </section>
+
+        <section class="dezvaluie" id="camere">
+            <div class="centrat">
+                <span class="supratitlu">Cazare</span>
+                <h2>Camere recomandate</h2>
+                <p class="intro">O selecție din camerele noastre. Toate au Wi-Fi gratuit, aer condiționat și baie proprie.</p>
+            </div>
+            <div class="grila" id="camere-recomandate">
+                <!-- cardurile sunt generate de js/main.js din datele din js/date.js -->
+            </div>
+            <p class="centrat"><a href="camere.html" class="buton">Vezi toate camerele</a></p>
+        </section>
+
+        <section class="doua-coloane dezvaluie" id="video">
+            <div>
+                <span class="supratitlu">Tur virtual</span>
+                <h2>Hotelul în 18 secunde</h2>
+                <p>Un scurt film de prezentare: holul, camerele, restaurantul, piscina și priveliștea asupra Bucureștiului.</p>
+            </div>
+            <video controls width="640" height="360" poster="img/hero-lobby.jpg" preload="metadata">
+                <source src="media/prezentare.mp4" type="video/mp4">
+                <source src="media/prezentare.webm" type="video/webm">
+                Browserul tău nu poate reda acest video.
+            </video>
+        </section>
+
+        <section class="doua-coloane invers dezvaluie" id="istoric">
+            <div>
+                <span class="supratitlu">Puțină istorie</span>
+                <h2>De la Hotel Dorobanți la Sheraton</h2>
+                <p>
+                    Clădirea de pe Calea Dorobanților a funcționat zeci de ani drept Hotel Dorobanți,
+                    unul dintre hotelurile cunoscute ale Bucureștiului. După modernizare, a devenit
+                    Sheraton Bucharest Hotel, păstrând aceeași poziție privilegiată, cu vedere spre Piața Romană.
+                </p>
+            </div>
+            <figure>
+                <img class="imagine-rotunjita" src="img/istoric-hotel-dorobanti.jpg" alt="Fotografie veche: vedere din Hotel Dorobanți spre Piața Romană" width="700" height="525" loading="lazy">
+                <figcaption>Vedere din fostul Hotel Dorobanți spre Piața Romană (fotografie de arhivă, Fortepan).</figcaption>
+            </figure>
+        </section>
+
+        <section class="indemn dezvaluie">
+            <h2>Planifici o vizită în București?</h2>
+            <p>Rezervă direct și primești mic dejun gratuit la sejururile de minimum 3 nopți.</p>
+            <a href="contact.html" class="buton buton-auriu">Fă o rezervare</a>
+        </section>
+    </main>
+    <footer>
+        <div class="subsol-grila">
+            <div>
+                <h3>Sheraton Bucharest Hotel</h3>
+                <address>
+                    Calea Dorobanților 5–7, Sector 1<br>
+                    București, România<br>
+                    <a href="tel:+40212015000">+40 21 201 5000</a>
+                </address>
+            </div>
+            <div>
+                <h3>Navigare</h3>
+                <ul>
+                    <li><a href="camere.html">Camere și apartamente</a></li>
+                    <li><a href="facilitati.html">Restaurant, spa și conferințe</a></li>
+                    <li><a href="contact.html">Rezervări</a></li>
+                    <li><a href="credite.html">Credite imagini</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Recepție</h3>
+                <p>Deschisă non-stop, 24 de ore din 24.<br>Check-in de la 15:00 · Check-out până la 12:00</p>
+            </div>
+        </div>
+        <p class="subsol-jos">
+            &copy; <span id="an">2026</span> · Proiect școlar realizat în scop educațional. Site neoficial, fără legătură cu Marriott International.
+            Prețurile și ofertele sunt exemple.
+        </p>
+    </footer>
+    <button type="button" class="sus" id="sus" aria-label="Înapoi sus">↑</button>
 </body>
 </html>
