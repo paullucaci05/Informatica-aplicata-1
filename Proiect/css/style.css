@@ -1,0 +1,506 @@
+/* =========================================================
+   Sheraton Bucharest Hotel — foaia de stil a site-ului
+   (proiect școlar, structurat ca în exemplul „Aroma”)
+   ========================================================= */
+
+/* ===== 1. Variabile: toată identitatea vizuală într-un singur loc ===== */
+:root {
+    --culoare-principala: #1d2b3a;   /* albastru noapte */
+    --culoare-accent: #b8934a;       /* auriu */
+    --culoare-accent-deschis: #e6d3a8;
+    --culoare-fundal: #f7f4ee;       /* crem deschis */
+    --culoare-suprafata: #ffffff;
+    --culoare-text: #1f2328;
+    --culoare-text-secundar: #5f6670;
+    --culoare-chenar: #e2dccf;
+
+    --font-titluri: "Playfair Display", Georgia, serif;
+    --font-text: "Inter", Arial, sans-serif;
+
+    --spatiu: 1rem;
+    --raza: 10px;
+    --umbra: 0 6px 20px rgb(29 43 58 / 0.08);
+    --latime-maxima: 1120px;
+}
+
+/* ===== 2. Reset minimal ===== */
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; height: auto; display: block; }
+html { scroll-behavior: smooth; }
+
+/* ===== 3. Pagina și textul ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;          /* antet, conținut, subsol unul sub altul */
+    font-family: var(--font-text);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--culoare-text);
+    background-color: var(--culoare-fundal);
+}
+main {
+    flex: 1;                         /* subsolul coboară la baza paginii */
+    width: 100%;
+    max-width: var(--latime-maxima);
+    margin: 0 auto;
+    padding: calc(var(--spatiu) * 2) var(--spatiu);
+}
+h1, h2, h3 {
+    font-family: var(--font-titluri);
+    color: var(--culoare-principala);
+    line-height: 1.2;
+    margin: 0 0 calc(var(--spatiu) * 0.75);
+}
+h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem); }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+.supratitlu {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--culoare-accent);
+    margin-bottom: 0.4rem;
+}
+.centrat { text-align: center; }
+.intro { max-width: 46rem; color: var(--culoare-text-secundar); font-size: 1.05rem; }
+.centrat .intro, .intro.centrat { margin-inline: auto; }
+
+/* ===== 4. Link-uri și focus ===== */
+a { color: var(--culoare-principala); }
+a:hover { color: var(--culoare-accent); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--culoare-accent);
+    outline-offset: 2px;
+}
+
+/* ===== 5. Antetul și meniul ===== */
+.antet {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem var(--spatiu);
+    padding: 0.75rem var(--spatiu);
+    background-color: var(--culoare-principala);
+    border-bottom: 3px solid var(--culoare-accent);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: #ffffff;
+}
+.logo:hover { color: #ffffff; }
+.logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.logo-text strong { font-family: var(--font-titluri); font-size: 1.25rem; letter-spacing: 0.04em; }
+.logo-text small { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--culoare-accent-deschis); }
+
+.meniu-buton {
+    font: inherit;
+    font-weight: 600;
+    padding: 0.45em 0.9em;
+    background: none;
+    color: #ffffff;
+    border: 2px solid var(--culoare-accent);
+    border-radius: var(--raza);
+    cursor: pointer;
+}
+.antet nav { display: none; width: 100%; }      /* ascuns pe telefon până la click */
+.antet nav.deschis { display: block; }          /* clasa pusă din JavaScript */
+.meniu { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.meniu a {
+    display: block;
+    padding: 0.6rem 0;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+}
+.meniu a:hover { color: var(--culoare-accent-deschis); }
+.meniu a[aria-current="page"] { color: var(--culoare-accent); }
+
+@media (min-width: 820px) {
+    .antet { padding: 0.9rem calc(var(--spatiu) * 2); }
+    .meniu-buton { display: none; }
+    .antet nav { display: block; width: auto; }
+    .meniu { flex-direction: row; gap: calc(var(--spatiu) * 1.75); }
+    .meniu a { padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+    .meniu a[aria-current="page"] { border-bottom-color: var(--culoare-accent); }
+}
+
+/* ===== 6. Butoane ===== */
+.buton {
+    display: inline-block;
+    padding: 0.8em 1.6em;
+    background-color: var(--culoare-principala);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--culoare-principala);
+    border-radius: var(--raza);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.buton:hover { background-color: var(--culoare-accent); border-color: var(--culoare-accent); color: #ffffff; transform: translateY(-2px); }
+.buton-auriu { background-color: var(--culoare-accent); border-color: var(--culoare-accent); }
+.buton-auriu:hover { background-color: #ffffff; border-color: #ffffff; color: var(--culoare-principala); }
+.buton-contur { background: transparent; color: #ffffff; border-color: #ffffff; }
+.buton-contur:hover { background: #ffffff; border-color: #ffffff; color: var(--culoare-principala); }
+.butoane { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+
+/* ===== 7. Secțiunea de prezentare (hero) ===== */
+.hero {
+    display: grid;
+    place-items: center;
+    min-height: clamp(26rem, 70vh, 40rem);
+    padding: clamp(3rem, 10vw, 6rem) 1.5rem;
+    text-align: center;
+    color: #ffffff;
+    background: linear-gradient(rgb(15 24 34 / 0.55), rgb(15 24 34 / 0.7)),
+                url("../img/hero-lobby.jpg") center / cover;
+}
+.hero { margin-bottom: 0; }
+.hero-mic { min-height: 18rem; }
+.hero-camere { background-image: linear-gradient(rgb(15 24 34 / 0.55), rgb(15 24 34 / 0.7)), url("../img/camera-deluxe.jpg"); }
+.hero-facilitati { background-image: linear-gradient(rgb(15 24 34 / 0.55), rgb(15 24 34 / 0.7)), url("../img/piscina.jpg"); }
+.hero-contact { background-image: linear-gradient(rgb(15 24 34 / 0.55), rgb(15 24 34 / 0.7)), url("../img/bucuresti-panorama.jpg"); }
+.hero h1 { color: #ffffff; }
+.hero p { font-size: 1.15rem; max-width: 38rem; margin: 0 auto 1.5rem; }
+.hero .supratitlu { color: var(--culoare-accent-deschis); }
+.stele { color: var(--culoare-accent); letter-spacing: 0.3em; font-size: 1.1rem; }
+.hero-text { animation: apare 0.9s ease-out both; }
+
+/* ===== 8. Secțiuni și grile ===== */
+section { margin-bottom: calc(var(--spatiu) * 4); }
+.doua-coloane {
+    display: grid;
+    gap: calc(var(--spatiu) * 2);
+    align-items: center;
+}
+@media (min-width: 820px) {
+    .doua-coloane { grid-template-columns: 1fr 1fr; }
+    .doua-coloane.invers > :first-child { order: 2; }
+}
+.imagine-rotunjita { border-radius: var(--raza); box-shadow: var(--umbra); width: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+
+.grila {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: calc(var(--spatiu) * 1.5);
+}
+
+/* patru casete: 1 coloană pe telefon, 2 pe tabletă, 4 pe ecrane late */
+.grila-4 { grid-template-columns: 1fr; }
+@media (min-width: 560px) { .grila-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .grila-4 { grid-template-columns: repeat(4, 1fr); } }
+
+/* ===== 9. Carduri ===== */
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--culoare-suprafata);
+    border-radius: var(--raza);
+    box-shadow: var(--umbra);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgb(29 43 58 / 0.16); }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card-corp { display: flex; flex-direction: column; flex: 1; padding: 1.25rem; }
+.card-corp p { margin-top: 0; }
+.card-corp .buton { margin-top: auto; align-self: flex-start; }
+
+/* puncte forte cu pictograme */
+.atu {
+    background: var(--culoare-suprafata);
+    border-radius: var(--raza);
+    padding: 1.5rem;
+    box-shadow: var(--umbra);
+    border-top: 3px solid var(--culoare-accent);
+}
+.atu .pictograma { font-size: 2rem; line-height: 1; display: block; margin-bottom: 0.75rem; }
+.atu h3 { font-size: 1.1rem; }
+.atu p { margin: 0; color: var(--culoare-text-secundar); }
+
+/* cifre */
+.cifre {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--spatiu);
+    text-align: center;
+    background: var(--culoare-principala);
+    color: #ffffff;
+    border-radius: var(--raza);
+    padding: 2rem 1rem;
+}
+.cifre strong { display: block; font-family: var(--font-titluri); font-size: 2.4rem; color: var(--culoare-accent); }
+
+/* ===== 10. Camerele (generate din JavaScript) ===== */
+.camera .eticheta {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: var(--culoare-accent);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+    animation: puls 2s ease-in-out infinite;
+}
+.detalii { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; color: var(--culoare-text-secundar); font-size: 0.9rem; margin-bottom: 0.75rem; }
+.dotari { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.dotari li { background: var(--culoare-fundal); border: 1px solid var(--culoare-chenar); border-radius: 999px; padding: 0.1em 0.7em; font-size: 0.8rem; }
+.pret { font-weight: 700; color: var(--culoare-principala); font-size: 1.15rem; }
+.pret small { font-weight: 400; color: var(--culoare-text-secundar); font-size: 0.8rem; }
+.indisponibil img { filter: grayscale(0.6); }
+.indisponibil-text { margin-top: auto; font-weight: 600; color: var(--culoare-text-secundar); }
+
+/* filtre și căutare */
+.bara-filtre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--spatiu);
+    margin-bottom: calc(var(--spatiu) * 1.5);
+}
+.filtre { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filtru {
+    font: inherit;
+    padding: 0.4em 1.1em;
+    border: 2px solid var(--culoare-principala);
+    border-radius: 999px;
+    background: var(--culoare-suprafata);
+    color: var(--culoare-principala);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.filtru:hover { background: var(--culoare-fundal); }
+.filtru.activ { background: var(--culoare-principala); color: #ffffff; }
+.controale { display: flex; flex-wrap: wrap; gap: var(--spatiu); }
+.controale p { margin: 0; }
+#numar-rezultate { color: var(--culoare-text-secundar); font-size: 0.9rem; }
+.mesaj-gol { grid-column: 1 / -1; text-align: center; padding: 2rem; }
+
+/* ===== 11. Galerie și fereastra de mărire (lightbox) ===== */
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+.galerie button {
+    padding: 0;
+    border: 0;
+    border-radius: var(--raza);
+    overflow: hidden;
+    cursor: zoom-in;
+    background: none;
+}
+.galerie img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.4s ease; }
+.galerie button:hover img { transform: scale(1.08); }
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    place-items: center;
+    padding: 1rem;
+    background: rgb(10 15 22 / 0.9);
+}
+.lightbox.deschis { display: grid; animation: estompare 0.25s ease-out; }
+.lightbox figure { margin: 0; max-width: 1000px; text-align: center; }
+.lightbox img { max-height: 80vh; margin: 0 auto; border-radius: var(--raza); }
+.lightbox figcaption { color: #ffffff; margin-top: 0.75rem; }
+.lightbox-buton {
+    position: absolute;
+    background: rgb(255 255 255 / 0.15);
+    color: #ffffff;
+    border: 0;
+    font-size: 1.6rem;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.lightbox-buton:hover { background: var(--culoare-accent); }
+.lightbox-inchide { top: 1rem; right: 1rem; }
+.lightbox-inapoi { left: 1rem; top: 50%; }
+.lightbox-inainte { right: 1rem; top: 50%; }
+
+/* ===== 12. Video, hartă, adresă ===== */
+video, iframe { width: 100%; border: 0; border-radius: var(--raza); box-shadow: var(--umbra); }
+video { height: auto; background: #000; }
+iframe { aspect-ratio: 16 / 10; height: auto; }
+address { font-style: normal; line-height: 1.9; }
+figure { margin: 0; }
+figcaption { color: var(--culoare-text-secundar); font-size: 0.9rem; margin-top: 0.5rem; }
+
+/* ===== 13. Stare (deschis / închis) ===== */
+.stare {
+    display: table;
+    margin: 0 auto var(--spatiu);
+    padding: 0.3em 1em;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.stare-deschis { background: #2e7d55; color: #ffffff; }
+.stare-inchis { background: #efe3cf; color: var(--culoare-text); }
+
+/* ===== 14. Tabele ===== */
+.tabel-container { overflow-x: auto; }
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: var(--culoare-suprafata);
+    border-radius: var(--raza);
+    overflow: hidden;
+    box-shadow: var(--umbra);
+}
+caption { text-align: left; font-weight: 600; padding-bottom: 0.5rem; }
+th, td { padding: 0.7em 0.9em; border-bottom: 1px solid var(--culoare-chenar); text-align: left; vertical-align: top; }
+thead th { background-color: var(--culoare-principala); color: #ffffff; }
+tbody tr:hover { background: #fbf8f2; }
+
+/* ===== 15. Formulare ===== */
+.formular {
+    display: grid;
+    gap: 0 1.5rem;
+    background: var(--culoare-suprafata);
+    padding: 1.5rem;
+    border-radius: var(--raza);
+    box-shadow: var(--umbra);
+}
+.formular .lat { grid-column: 1 / -1; }
+.formular button { justify-self: start; }
+@media (min-width: 700px) {
+    .formular { grid-template-columns: 1fr 1fr; padding: 2rem; }
+}
+label { font-weight: 600; }
+input, select, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.65em 0.8em;
+    font: inherit;
+    border: 1px solid var(--culoare-chenar);
+    border-radius: 8px;
+    background-color: #fdfcfa;
+}
+input:user-invalid, select:user-invalid { border-color: #c0392b; }
+input[type="radio"], input[type="checkbox"] { display: inline; width: auto; margin-right: 0.4rem; }
+fieldset { border: 1px solid var(--culoare-chenar); border-radius: 8px; margin: var(--spatiu) 0; }
+fieldset label { font-weight: 400; margin-right: var(--spatiu); display: inline-block; }
+.contor { display: block; color: var(--culoare-text-secundar); font-size: 0.85rem; }
+.contor.aproape-plin { color: #c0392b; font-weight: 600; }
+.eroare { color: #c0392b; font-weight: 600; margin: 0.3rem 0 0; min-height: 1.2em; font-size: 0.9rem; }
+
+.sumar {
+    background: var(--culoare-principala);
+    color: #ffffff;
+    border-radius: var(--raza);
+    padding: 1rem 1.25rem;
+    margin: var(--spatiu) 0;
+}
+.sumar strong { color: var(--culoare-accent-deschis); }
+.confirmare {
+    display: none;
+    background: #e8f4ec;
+    border-left: 5px solid #2e7d55;
+    padding: 1rem 1.25rem;
+    border-radius: var(--raza);
+    margin-top: var(--spatiu);
+}
+.confirmare.vizibil { display: block; animation: apare 0.5s ease-out both; }
+
+/* ===== 16. Banda de îndemn (call to action) ===== */
+.indemn {
+    text-align: center;
+    color: #ffffff;
+    padding: 3rem 1.5rem;
+    border-radius: var(--raza);
+    background: linear-gradient(rgb(15 24 34 / 0.65), rgb(15 24 34 / 0.75)), url("../img/bucuresti-panorama.jpg") center / cover;
+}
+.indemn h2 { color: #ffffff; }
+
+/* ===== 17. Subsolul ===== */
+footer {
+    background-color: var(--culoare-principala);
+    color: #d5dbe2;
+    padding: 2.5rem var(--spatiu) 1.5rem;
+    margin-top: calc(var(--spatiu) * 2);
+    border-top: 3px solid var(--culoare-accent);
+}
+.subsol-grila {
+    max-width: var(--latime-maxima);
+    margin: 0 auto;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+footer h3 { color: #ffffff; font-size: 1.05rem; }
+footer a { color: var(--culoare-accent-deschis); }
+footer ul { list-style: none; padding: 0; margin: 0; }
+.subsol-jos {
+    max-width: var(--latime-maxima);
+    margin: 1.5rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* buton „înapoi sus” */
+.sus {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 15;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--culoare-accent);
+    color: #ffffff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: var(--umbra);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+}
+.sus.vizibil { opacity: 1; pointer-events: auto; }
+.sus:hover { transform: translateY(-3px); }
+
+/* ===== 18. Animații ===== */
+@keyframes apare {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes puls {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+}
+@keyframes estompare { from { opacity: 0; } to { opacity: 1; } }
+
+/* elementele cu clasa .dezvaluie apar la derulare (clasa .vizibil e pusă din JS) */
+.dezvaluie { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.dezvaluie.vizibil { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .dezvaluie { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+}
