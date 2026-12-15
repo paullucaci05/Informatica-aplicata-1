@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rezervări, adresă și hartă pentru Sheraton Bucharest Hotel, Calea Dorobanților 5–7, București.">
+    <title>Contact și rezervări | Sheraton Bucharest Hotel</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/date.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="antet">
+        <a href="index.html" class="logo" aria-label="Sheraton Bucharest Hotel — pagina principală">
+            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="18.5" fill="none" stroke="#b8934a" stroke-width="2"/>
+                <path d="M20 8 L23 17 L32 17 L25 22.5 L27.5 31 L20 26 L12.5 31 L15 22.5 L8 17 L17 17 Z" fill="#b8934a"/>
+            </svg>
+            <span class="logo-text"><strong>Sheraton</strong><small>București</small></span>
+        </a>
+        <button type="button" class="meniu-buton" aria-expanded="false" aria-controls="navigare">☰ Meniu</button>
+        <nav id="navigare" aria-label="Navigare principală">
+            <ul class="meniu">
+            <li><a href="index.html">Acasă</a></li>
+            <li><a href="camere.html">Camere</a></li>
+            <li><a href="facilitati.html">Facilități</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero hero-mic hero-contact">
+        <div class="hero-text">
+            <span class="supratitlu">Contact</span>
+            <h1>Rezervări și contact</h1>
+            <p>Completați formularul și vă răspundem în cel mai scurt timp.</p>
+        </div>
+    </section>
+
+    <main>
+        <section id="rezervare">
+            <h2>Cerere de rezervare</h2>
+            <form class="formular" id="form-rezervare" novalidate>
+                <p>
+                    <label for="nume">Nume complet *</label>
+                    <input type="text" id="nume" name="nume" required minlength="3" autocomplete="name">
+                </p>
+                <p>
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" name="email" required autocomplete="email">
+                </p>
+                <p>
+                    <label for="telefon">Telefon</label>
+                    <input type="tel" id="telefon" name="telefon" pattern="07[0-9]{8}" placeholder="07xxxxxxxx" autocomplete="tel">
+                </p>
+                <p>
+                    <label for="tip-camera">Tipul camerei *</label>
+                    <select id="tip-camera" name="camera" required>
+                        <option value="">Alegeți camera</option>
+                        <!-- opțiunile sunt adăugate de js/main.js -->
+                    </select>
+                </p>
+                <p>
+                    <label for="sosire">Data sosirii *</label>
+                    <input type="date" id="sosire" name="sosire" required>
+                </p>
+                <p>
+                    <label for="plecare">Data plecării *</label>
+                    <input type="date" id="plecare" name="plecare" required>
+                </p>
+                <p class="lat eroare" id="eroare-date" aria-live="polite"></p>
+                <p>
+                    <label for="persoane">Număr de persoane *</label>
+                    <input type="number" id="persoane" name="persoane" required min="1" max="4" value="2">
+                </p>
+                <p>
+                    <label for="ora-sosire">Ora estimată a sosirii</label>
+                    <input type="time" id="ora-sosire" name="ora">
+                </p>
+
+                <fieldset class="lat">
+                    <legend>Scopul călătoriei</legend>
+                    <label><input type="radio" name="scop" value="turism" checked> Turism</label>
+                    <label><input type="radio" name="scop" value="afaceri"> Afaceri</label>
+                    <label><input type="radio" name="scop" value="eveniment"> Eveniment / conferință</label>
+                </fieldset>
+
+                <fieldset class="lat">
+                    <legend>Servicii suplimentare</legend>
+                    <label><input type="checkbox" name="extra" value="mic-dejun"> Mic dejun</label>
+                    <label><input type="checkbox" name="extra" value="transfer"> Transfer de la aeroport</label>
+                    <label><input type="checkbox" name="extra" value="parcare"> Loc de parcare</label>
+                    <label><input type="checkbox" name="extra" value="spa"> Pachet spa</label>
+                </fieldset>
+
+                <p class="lat sumar" id="sumar" aria-live="polite"></p>
+
+                <p class="lat">
+                    <label for="mesaj">Mesaj sau cerințe speciale</label>
+                    <textarea id="mesaj" name="mesaj" rows="4" maxlength="500"></textarea>
+                    <span class="contor" id="contor">0 / 500 caractere</span>
+                </p>
+                <p class="lat">
+                    <label>
+                        <input type="checkbox" name="acord" required>
+                        Sunt de acord cu prelucrarea datelor pentru această rezervare *
+                    </label>
+                </p>
+                <button type="submit" class="buton lat">Trimite cererea</button>
+            </form>
+            <div class="confirmare" id="confirmare" role="status"></div>
+            <p><small>* câmpuri obligatorii. Acesta este un proiect școlar: cererea nu este trimisă nicăieri.</small></p>
+        </section>
+
+        <section class="doua-coloane" id="locatie">
+            <div>
+                <h2>Unde ne găsiți</h2>
+                <address>
+                    <strong>Sheraton Bucharest Hotel</strong><br>
+                    Calea Dorobanților 5–7, Sector 1<br>
+                    010551 București, România<br>
+                    Telefon: <a href="tel:+40212015000">+40 21 201 5000</a>
+                </address>
+                <h3>Cum ajungeți</h3>
+                <ul>
+                    <li><strong>Metrou:</strong> stația Piața Romană (M2), aproximativ 5 minute de mers pe jos</li>
+                    <li><strong>Aeroportul Otopeni:</strong> aproximativ 17 km, 30–40 de minute cu mașina</li>
+                    <li><strong>Gara de Nord:</strong> aproximativ 15 minute cu mașina</li>
+                </ul>
+            </div>
+            <iframe src="https://www.google.com/maps?q=Calea+Doroban%C8%9Bilor+5-7,+Bucure%C8%99ti&amp;output=embed"
+                    width="600" height="375" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    title="Harta cu locația hotelului pe Calea Dorobanților"></iframe>
+        </section>
+
+        <section id="atractii">
+            <h2>Atracții din apropiere</h2>
+            <div class="grila">
+                <article class="card">
+                    <img src="img/piata-romana.jpg" alt="Piața Romană iarna, cu ceasul stradal" width="400" height="300" loading="lazy">
+                    <div class="card-corp"><h3>Piața Romană</h3><p>Una dintre cele mai animate piețe ale orașului, la 5 minute de mers pe jos.</p></div>
+                </article>
+                <article class="card">
+                    <img src="img/ateneul-roman.jpg" alt="Clădirea Ateneului Român" width="400" height="300" loading="lazy">
+                    <div class="card-corp"><h3>Ateneul Român</h3><p>Simbolul cultural al Bucureștiului și sala de concerte a Filarmonicii „George Enescu”.</p></div>
+                </article>
+                <article class="card">
+                    <img src="img/bucuresti-panorama.jpg" alt="Panoramă a centrului Bucureștiului" width="400" height="300" loading="lazy">
+                    <div class="card-corp"><h3>Calea Victoriei și Centrul Vechi</h3><p>Muzee, palate, cafenele și viața de noapte, la câteva minute distanță.</p></div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="subsol-grila">
+            <div>
+                <h3>Sheraton Bucharest Hotel</h3>
+                <address>
+                    Calea Dorobanților 5–7, Sector 1<br>
+                    București, România<br>
+                    <a href="tel:+40212015000">+40 21 201 5000</a>
+                </address>
+            </div>
+            <div>
+                <h3>Navigare</h3>
+                <ul>
+                    <li><a href="camere.html">Camere și apartamente</a></li>
+                    <li><a href="facilitati.html">Restaurant, spa și conferințe</a></li>
+                    <li><a href="contact.html">Rezervări</a></li>
+                    <li><a href="credite.html">Credite imagini</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Recepție</h3>
+                <p>Deschisă non-stop, 24 de ore din 24.<br>Check-in de la 15:00 · Check-out până la 12:00</p>
+            </div>
+        </div>
+        <p class="subsol-jos">
+            &copy; <span id="an">2026</span> · Proiect școlar realizat în scop educațional. Site neoficial, fără legătură cu Marriott International.
+            Prețurile și ofertele sunt exemple.
+        </p>
+    </footer>
+    <button type="button" class="sus" id="sus" aria-label="Înapoi sus">↑</button>
+</body>
+</html>
