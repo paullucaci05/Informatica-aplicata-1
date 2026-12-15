@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Camerele și apartamentele Sheraton Bucharest Hotel: prețuri, dotări și rezervări.">
+    <title>Camere | Sheraton Bucharest Hotel</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/date.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="antet">
+        <a href="index.html" class="logo" aria-label="Sheraton Bucharest Hotel — pagina principală">
+            <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="18.5" fill="none" stroke="#b8934a" stroke-width="2"/>
+                <path d="M20 8 L23 17 L32 17 L25 22.5 L27.5 31 L20 26 L12.5 31 L15 22.5 L8 17 L17 17 Z" fill="#b8934a"/>
+            </svg>
+            <span class="logo-text"><strong>Sheraton</strong><small>București</small></span>
+        </a>
+        <button type="button" class="meniu-buton" aria-expanded="false" aria-controls="navigare">☰ Meniu</button>
+        <nav id="navigare" aria-label="Navigare principală">
+            <ul class="meniu">
+            <li><a href="index.html">Acasă</a></li>
+            <li><a href="camere.html" aria-current="page">Camere</a></li>
+            <li><a href="facilitati.html">Facilități</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero hero-mic hero-camere">
+        <div class="hero-text">
+            <span class="supratitlu">Cazare</span>
+            <h1>Camere și apartamente</h1>
+            <p>De la camere clasice pentru o noapte de afaceri până la apartamentul prezidențial.</p>
+        </div>
+    </section>
+
+    <main>
+        <div class="bara-filtre">
+            <div class="filtre" role="group" aria-label="Filtrează după tip">
+                <button type="button" class="filtru activ" data-categorie="toate" aria-pressed="true">Toate</button>
+                <button type="button" class="filtru" data-categorie="camera" aria-pressed="false">Camere</button>
+                <button type="button" class="filtru" data-categorie="apartament" aria-pressed="false">Apartamente</button>
+            </div>
+            <div class="controale">
+                <p>
+                    <label for="cautare">Caută</label>
+                    <input type="search" id="cautare" placeholder="de exemplu: mic dejun">
+                </p>
+                <p>
+                    <label for="sortare">Sortează</label>
+                    <select id="sortare">
+                        <option value="recomandat">Recomandate</option>
+                        <option value="pret-crescator">Preț crescător</option>
+                        <option value="pret-descrescator">Preț descrescător</option>
+                        <option value="suprafata">Cele mai mari</option>
+                    </select>
+                </p>
+            </div>
+        </div>
+
+        <p id="numar-rezultate" aria-live="polite"></p>
+
+        <section class="grila" id="lista-camere" aria-label="Lista camerelor">
+            <!-- cardurile sunt generate de js/main.js din datele din js/date.js -->
+        </section>
+
+        <section id="inclus">
+            <h2>Inclus în toate camerele</h2>
+            <div class="tabel-container">
+                <table>
+                    <caption>Dotări și servicii pe tip de cameră</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Serviciu</th>
+                            <th scope="col">Camere</th>
+                            <th scope="col">Apartamente</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Wi-Fi de mare viteză</th><td>✔</td><td>✔</td></tr>
+                        <tr><th scope="row">Acces la piscină și fitness</th><td>✔</td><td>✔</td></tr>
+                        <tr><th scope="row">Mic dejun</th><td>Inclus la Deluxe</td><td>✔</td></tr>
+                        <tr><th scope="row">Acces Club Lounge</th><td>—</td><td>✔</td></tr>
+                        <tr><th scope="row">Check-out târziu</th><td>La cerere</td><td>Până la 16:00</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="subsol-grila">
+            <div>
+                <h3>Sheraton Bucharest Hotel</h3>
+                <address>
+                    Calea Dorobanților 5–7, Sector 1<br>
+                    București, România<br>
+                    <a href="tel:+40212015000">+40 21 201 5000</a>
+                </address>
+            </div>
+            <div>
+                <h3>Navigare</h3>
+                <ul>
+                    <li><a href="camere.html">Camere și apartamente</a></li>
+                    <li><a href="facilitati.html">Restaurant, spa și conferințe</a></li>
+                    <li><a href="contact.html">Rezervări</a></li>
+                    <li><a href="credite.html">Credite imagini</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Recepție</h3>
+                <p>Deschisă non-stop, 24 de ore din 24.<br>Check-in de la 15:00 · Check-out până la 12:00</p>
+            </div>
+        </div>
+        <p class="subsol-jos">
+            &copy; <span id="an">2026</span> · Proiect școlar realizat în scop educațional. Site neoficial, fără legătură cu Marriott International.
+            Prețurile și ofertele sunt exemple.
+        </p>
+    </footer>
+    <button type="button" class="sus" id="sus" aria-label="Înapoi sus">↑</button>
+</body>
+</html>
